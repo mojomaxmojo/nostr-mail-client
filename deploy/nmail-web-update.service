@@ -1,0 +1,21 @@
+# Optional: run the update + build + deploy automatically (systemd timer).
+#
+# Install:
+#   cp nmail-web-update.service nmail-web-update.timer /etc/systemd/system/
+#   systemctl daemon-reload
+#   systemctl enable --now nmail-web-update.timer
+#
+# The timer runs daily; the script itself is a no-op build if upstream has not
+# changed only if you wrap it — here it always rebuilds, which is fine.
+
+[Unit]
+Description=Build and deploy the latest Nmail web client
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/nmail
+ExecStart=/opt/nmail/update-build-deploy.sh
+TimeoutStartSec=1800
+Nice=10
